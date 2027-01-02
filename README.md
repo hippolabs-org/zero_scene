@@ -24,7 +24,7 @@ Useful results may be proposed to `flutter_scene` one by one. An early draft, [f
 | --- | --- |
 | Platform | Apple Silicon Macs only. Tested on one M1 Pro with macOS 27, Xcode 27 and Dart 3.14.5. |
 | iOS, Intel Macs, Windows, Linux, Android, web | Not supported. |
-| Use inside a Flutter app | Not supported. The Metal host runs its own window. Only the benchmark control app uses Flutter. |
+| Use inside a Flutter app | Not supported. The Metal host runs its own window. Only [scene_fur](packages/scene_fur) and the benchmark control app use Flutter. |
 | Scene features | The demos and tests cover part of Scene. Expect gaps elsewhere. |
 | Packages | Not on pub.dev. They use local paths, a pinned copy of Scene and a patch on top of it. |
 | Demos | The park and Manhattan use their own Metal shaders, written for these two scenes. They are not general Scene features. |
@@ -90,6 +90,7 @@ This experiment started in [flutter_scene#790](https://github.com/bdero/flutter_
 - [third_party/flutter_scene](third_party/flutter_scene) pins upstream master at [fb9ca6e5](https://github.com/bdero/flutter_scene/commit/fb9ca6e57cda9470098c0c94a8011a3fa3346510) using a Git submodule.
 - [zero_scene_gpu](packages/zero_scene_gpu) imports the pinned internal GPU interfaces and supplies the experimental indexed draw helpers. These interfaces are internal to Scene and may change between upstream revisions.
 - [zero_scene_renderer](packages/zero_scene_renderer) schedules render passes and partitions indexed geometry into meshlets in plain Dart.
+- [scene_fur](packages/scene_fur) grows fur on any glTF model, styled with textures. It is the one package here that works in a normal Flutter app. See the [example](examples/fur).
 - [scene_groom](packages/scene_groom) defines strands, guides and surface attachments in pure Dart. The [park puppy](examples/macos_standalone/PARK.md) uses it for fur.
 - [scene_vegetation](packages/scene_vegetation) builds on those strands for the park meadow and Manhattan grass patches. It also defines the park elm, tree crowns, wind and levels of detail.
 - [scene_character](packages/scene_character) mixes gait clips by speed and plants the feet of rigged Scene characters on uneven ground. The park uses it for Dash and for the puppy's legs.

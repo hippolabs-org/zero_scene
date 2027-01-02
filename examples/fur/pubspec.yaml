@@ -1,0 +1,31 @@
+name: fur
+description: Fur on two models in an ordinary Flutter app.
+publish_to: 'none'
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_scene:
+    path: ../../third_party/flutter_scene/packages/flutter_scene
+  scene_fur:
+    path: ../../packages/scene_fur
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  image: ^4.5.0
+
+flutter:
+  assets:
+    - assets/
+
+dependency_overrides:
+  scene:
+    path: ../../third_party/flutter_scene/packages/scene
+  scene_core:
+    path: ../../third_party/flutter_scene/packages/scene_core
+  scene_3d:
+    path: ../../third_party/flutter_scene/packages/scene_3d

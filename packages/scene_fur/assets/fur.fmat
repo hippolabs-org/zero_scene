@@ -1,0 +1,85 @@
+// Ribbons grown by growHair, each cut into several fine hairs. The normal is the skin's and the
+// tangent runs along the hair. uv1 holds the position along the hair and its
+// rank, which decides how early it disappears with distance.
+
+material {
+  name: "Fur",
+  shading_model: lit,
+  culling: none,
+  alpha_to_coverage: true,
+  parameters: [
+    { type: sampler2d, name: base_color_texture, hint: default_white },
+    { type: vec4, name: base_color, default: [1.0, 1.0, 1.0, 1.0] },
+    // Root width in world units.
+    { type: float, name: width, default: 0.002 },
+    // Distance at which the coat starts to thin out.
+    { type: float, name: full_distance, default: 4.0 },
+    { type: float, name: root_shade, default: 0.35 },
+    { type: float, name: roughness, default: 0.72 },
+    { type: float, name: variation, default: 0.35 },
+  ],
+  varyings: [
+    { type: float, name: along },
+    { type: float, name: rank },
+    { type: float, name: side },
+    { type: float, name: fullness },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    along = vertex.uv1.x;
+    rank = vertex.uv1.y;
+    side = sign(vertex.tangent.w);
+    fullness = abs(vertex.tangent.w);
+    vec3 view = vertex.camera_position - vertex.world_position;
+    // Keep this in step with furShare in fur_component.dart.
+    float share = clamp(material_params.full_distance / max(length(view), 1e-4), 0.125, 1.0);
+    // Hairs shrink away one by one while the others get wider.
+    float present = share >= 1.0 ? 1.0 : 1.0 - smoothstep(0.8 * share, share, rank);
+    float taper = 1.0 - along * along * 0.6;
+    float half_width = 0.5 * material_params.width * taper * present / share;
+    vec3 across = cross(vertex.world_tangent.xyz, view);
+    float size = length(across);
+    across = size > 1e-6 ? across / size : vec3(0.0);
+    vertex.world_position += across * (vertex.tangent.w * half_width);
+    // Round the ribbon a little, and lean the light towards the hair.
+    vertex.world_normal = normalize(
+        normalize(vertex.world_normal) + across * (side * 0.45));
+  }
+}
+
+fragment {
+  float FurHash(float n) { return fract(sin(n * 91.3458) * 47453.5453); }
+
+  void Surface(inout MaterialInputs material) {
+    // Fine hairs across the ribbon, each with its own length and place.
+    const float hairs = 6.0;
+    float x = (side * 0.5 + 0.5) * hairs;
+    float id = floor(min(x, hairs - 0.01));
+    float chance = FurHash(rank * 977.0 + id * 1.7);
+    float end = mix(0.55, 1.0, chance);
+    float thick = 0.95 * (1.0 - along / end);
+    float middle = 0.5 + 0.25 * (FurHash(rank * 311.0 + id * 2.3) - 0.5);
+    float pixel = max(fwidth(x), 1e-4);
+    float cut = clamp((0.5 * thick - abs(x - id - middle)) / pixel + 0.5, 0.0, 1.0);
+    // Hairs thinner than a pixel blend into their average.
+    float alpha = mix(cut, clamp(thick, 0.0, 1.0), smoothstep(0.6, 1.4, pixel));
+    // Each hair leaves the skin at its own place, so no ribbon shows an edge.
+    alpha *= smoothstep(0.0, 0.08, along - 0.16 * FurHash(rank * 173.0 + id * 3.1));
+
+    vec4 skin = texture(base_color_texture, GetUV0());
+    vec3 color = SRGBToLinear(skin.rgb) * material_params.base_color.rgb *
+                 GetVertexColor().rgb;
+    float tone = 1.0 + material_params.variation * (FurHash(rank * 531.0 + id) - 0.5);
+    // Light reaches the roots of short hair.
+    float depth = fullness * fullness;
+    float shade = mix(1.0 - material_params.root_shade * depth, 1.0 + 0.08 * depth, smoothstep(0.0, 0.85, along));
+    material.base_color = vec4(color * tone * shade, alpha);
+    material.normal = normalize(GetWorldNormal());
+    material.roughness = material_params.roughness;
+    material.metallic = 0.0;
+    material.occlusion = mix(1.0 - 0.6 * material_params.root_shade * depth, 1.0, along);
+    PrepareMaterial(material);
+  }
+}
