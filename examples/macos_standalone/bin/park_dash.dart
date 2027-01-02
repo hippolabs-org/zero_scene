@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 import 'package:scene_character/scene_character.dart';
 import 'package:scene_metal/scene_metal.dart';
 import 'package:vector_math/vector_math.dart';

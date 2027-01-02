@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' show sin, cos, atan;
-import 'package:scene3d/src/render/lod.dart' show lodScreenSize, blendLodLevels;
+import 'package:scene_3d/src/render/lod.dart'
+    show lodScreenSize, blendLodLevels;
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;

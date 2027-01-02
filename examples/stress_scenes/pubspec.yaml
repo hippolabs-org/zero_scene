@@ -10,8 +10,8 @@ dependencies:
     path: ../../packages/zero_scene_gpu
   scene_core:
     path: ../../third_party/flutter_scene/packages/scene_core
-  scene3d:
-    path: ../../packages/scene3d
+  scene_3d:
+    path: ../../packages/scene_3d
   vector_math: ^2.1.4
 
 dependency_overrides:
@@ -21,5 +21,5 @@ dependency_overrides:
     path: ../../third_party/flutter_scene/packages/scene_core
   scene_text:
     path: ../../third_party/flutter_scene/packages/scene_text
-  scene3d:
-    path: ../../packages/scene3d
+  scene_3d:
+    path: ../../packages/scene_3d

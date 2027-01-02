@@ -1,0 +1,344 @@
+{
+  "Toon": {
+    "name": "Toon",
+    "framework_varying_schema": 2,
+    "domain": "surface",
+    "shading_model": "lit",
+    "blending": "opaque",
+    "culling": "back",
+    "uniform_block": "MaterialParams",
+    "attributes": [],
+    "parameters": [
+      {
+        "name": "base_color",
+        "type": "vec4",
+        "default": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      },
+      {
+        "name": "ramp_mix",
+        "type": "float",
+        "default": 0.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 1.0
+        }
+      },
+      {
+        "name": "band_count",
+        "type": "float",
+        "default": 3.0,
+        "hint": {
+          "kind": "range",
+          "min": 2.0,
+          "max": 8.0,
+          "step": 1.0
+        }
+      },
+      {
+        "name": "band_softness",
+        "type": "float",
+        "default": 0.02,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 0.5,
+          "step": 0.005
+        }
+      },
+      {
+        "name": "specular_color",
+        "type": "vec4",
+        "default": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      },
+      {
+        "name": "specular_size",
+        "type": "float",
+        "default": 0.15,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.01
+        }
+      },
+      {
+        "name": "rim_color",
+        "type": "vec4",
+        "default": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      },
+      {
+        "name": "rim_strength",
+        "type": "float",
+        "default": 0.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 4.0,
+          "step": 0.01
+        }
+      },
+      {
+        "name": "rim_width",
+        "type": "float",
+        "default": 0.3,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.01
+        }
+      },
+      {
+        "name": "ambient_strength",
+        "type": "float",
+        "default": 1.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 4.0,
+          "step": 0.01
+        }
+      },
+      {
+        "name": "reflection_strength",
+        "type": "float",
+        "default": 0.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.01
+        }
+      }
+    ],
+    "samplers": [
+      {
+        "name": "base_color_texture",
+        "type": "sampler2D",
+        "hint": {
+          "kind": "default_white"
+        }
+      },
+      {
+        "name": "ramp_texture",
+        "type": "sampler2D",
+        "hint": {
+          "kind": "default_white"
+        }
+      }
+    ]
+  },
+  "ToonOutline": {
+    "name": "ToonOutline",
+    "framework_varying_schema": 2,
+    "domain": "surface",
+    "shading_model": "unlit",
+    "blending": "opaque",
+    "culling": "front",
+    "uniform_block": "MaterialParams",
+    "attributes": [],
+    "vertex": {
+      "unskinned": "ToonOutlineUnskinnedVertex",
+      "skinned": "ToonOutlineSkinnedVertex",
+      "depth": "ToonOutlineUnskinnedDepthVertex",
+      "velocity": "ToonOutlineVelocityVertex"
+    },
+    "velocity_parameters": [
+      "width",
+      "screen_space"
+    ],
+    "vertex_reads_camera_position": true,
+    "vertex_needs_full_attributes": true,
+    "parameters": [
+      {
+        "name": "color",
+        "type": "vec4",
+        "default": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      },
+      {
+        "name": "width",
+        "type": "float",
+        "default": 0.004,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 0.1,
+          "step": 0.0005
+        }
+      },
+      {
+        "name": "screen_space",
+        "type": "float",
+        "default": 1.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 1.0
+        }
+      }
+    ],
+    "samplers": []
+  },
+  "Matcap": {
+    "name": "Matcap",
+    "framework_varying_schema": 2,
+    "domain": "surface",
+    "shading_model": "unlit",
+    "blending": "opaque",
+    "culling": "back",
+    "uniform_block": "MaterialParams",
+    "attributes": [],
+    "parameters": [
+      {
+        "name": "tint",
+        "type": "vec4",
+        "default": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      },
+      {
+        "name": "up",
+        "type": "vec3",
+        "default": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "intensity",
+        "type": "float",
+        "default": 1.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 8.0,
+          "step": 0.01
+        }
+      }
+    ],
+    "samplers": [
+      {
+        "name": "matcap_texture",
+        "type": "sampler2D",
+        "hint": {
+          "kind": "default_white"
+        }
+      }
+    ]
+  },
+  "NormalDebug": {
+    "name": "NormalDebug",
+    "framework_varying_schema": 2,
+    "domain": "surface",
+    "shading_model": "unlit",
+    "blending": "opaque",
+    "culling": "back",
+    "uniform_block": "MaterialParams",
+    "attributes": [],
+    "parameters": [
+      {
+        "name": "opacity",
+        "type": "float",
+        "default": 1.0,
+        "hint": {
+          "kind": "range",
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.01
+        }
+      }
+    ],
+    "samplers": []
+  },
+  "DepthDebug": {
+    "name": "DepthDebug",
+    "framework_varying_schema": 2,
+    "domain": "surface",
+    "shading_model": "unlit",
+    "blending": "opaque",
+    "culling": "back",
+    "uniform_block": "MaterialParams",
+    "attributes": [],
+    "parameters": [
+      {
+        "name": "near_distance",
+        "type": "float",
+        "default": 0.1
+      },
+      {
+        "name": "far_distance",
+        "type": "float",
+        "default": 20.0
+      },
+      {
+        "name": "near_color",
+        "type": "vec4",
+        "default": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      },
+      {
+        "name": "far_color",
+        "type": "vec4",
+        "default": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hint": {
+          "kind": "source_color"
+        }
+      }
+    ],
+    "samplers": []
+  }
+}

@@ -5,7 +5,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene3d/scene.dart' show Node;
+import 'package:scene_3d/scene.dart' show Node;
 import 'package:scene_character/scene_character.dart';
 import 'package:scene_metal/scene_metal.dart';
 import 'package:test/test.dart';
@@ -27,7 +27,7 @@ void main() {
   setUpAll(() async {
     backend = installMetal(
       root: Directory.current,
-      engine: Directory('../../packages/scene3d'),
+      engine: Directory('../../packages/scene_3d'),
       optimizations: MetalOptimization.values,
     );
     dash = await ParkDash.load(backend);

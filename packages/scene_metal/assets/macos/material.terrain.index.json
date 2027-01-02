@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "package": "scene3d",
+  "package": "scene_3d",
   "bundleName": "terrain",
   "shaderBundleFileName": "material.terrain.shaderbundle",
   "sidecarFileName": "material.terrain.fmat.json",

@@ -6,7 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:zero_scene_gpu/gpu_backend.dart' as gpu;
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 import 'package:scene_metal/scene_metal.dart';
 import 'package:stress_scenes/instanced_city.dart';
 import 'package:stress_scenes/offscreen.dart';
@@ -38,7 +38,7 @@ class _Probe extends MeshGeometry {
 Future<void> main() async {
   final backend = installMetal(
     root: Directory.current,
-    engine: Directory('../../packages/scene3d'),
+    engine: Directory('../../packages/scene_3d'),
     shaderDirectory: Directory('../../packages/scene_metal/assets/macos'),
   );
   await Scene.preload(compute: true);

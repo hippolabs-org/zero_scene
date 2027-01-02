@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "package": "scene3d",
+  "package": "scene_3d",
   "bundleName": "physical",
   "shaderBundleFileName": "material.physical.shaderbundle",
   "sidecarFileName": "material.physical.fmat.json",

@@ -9,7 +9,7 @@ import 'field.dart';
 Future<void> main(List<String> args) async {
   final backend = installMetal(
     root: Directory.current,
-    engine: Directory('../../packages/scene3d'),
+    engine: Directory('../../packages/scene_3d'),
   );
   await backend.initialize();
   if (args.contains('--cpu')) {

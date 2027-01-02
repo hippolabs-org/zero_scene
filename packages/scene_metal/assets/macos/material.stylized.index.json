@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "package": "scene_3d",
+  "bundleName": "stylized",
+  "shaderBundleFileName": "material.stylized.shaderbundle",
+  "sidecarFileName": "material.stylized.fmat.json",
+  "defines": [],
+  "materials": {
+    "Toon": {
+      "entryName": "Toon",
+      "source": "assets/materials/toon.fmat"
+    },
+    "ToonOutline": {
+      "entryName": "ToonOutline",
+      "source": "assets/materials/toon_outline.fmat"
+    },
+    "Matcap": {
+      "entryName": "Matcap",
+      "source": "assets/materials/matcap.fmat"
+    },
+    "NormalDebug": {
+      "entryName": "NormalDebug",
+      "source": "assets/materials/debug_normal.fmat"
+    },
+    "DepthDebug": {
+      "entryName": "DepthDebug",
+      "source": "assets/materials/debug_depth.fmat"
+    }
+  }
+}

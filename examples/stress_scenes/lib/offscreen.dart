@@ -5,7 +5,7 @@ import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 import 'package:zero_scene_gpu/gpu_backend.dart' as gpu;
 
 import 'orrery.dart';

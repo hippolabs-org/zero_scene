@@ -344,13 +344,13 @@ packages:
       relative: true
     source: path
     version: "0.5.1"
-  scene3d:
+  scene_3d:
     dependency: "direct main"
     description:
-      path: "../../packages/scene3d"
+      path: "../../packages/scene_3d"
       relative: true
     source: path
-    version: "0.25.3"
+    version: "0.25.4"
   scene_audio:
     dependency: "direct main"
     description:
@@ -378,14 +378,14 @@ packages:
       path: "../../third_party/flutter_scene/packages/scene_core"
       relative: true
     source: path
-    version: "0.25.3"
+    version: "0.25.4"
   scene_formats:
     dependency: "direct dev"
     description:
       path: "../../third_party/flutter_scene/packages/scene_formats"
       relative: true
     source: path
-    version: "0.1.0"
+    version: "0.1.1"
   scene_formats_groom:
     dependency: "direct main"
     description:

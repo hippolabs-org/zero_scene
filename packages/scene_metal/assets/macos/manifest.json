@@ -5,47 +5,71 @@
     {
       "family": "material",
       "id": "physical",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "material.physical.index.json",
-      "stamp": "cf6286e2ac132299",
+      "stamp": "a5fb5096823d88e6",
       "target": "metalDesktop"
     },
     {
       "family": "material",
       "id": "physical#shaderbundle",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "material.physical.shaderbundle",
-      "stamp": "43b640b1fd6caf19",
+      "stamp": "6a0030a5c26e84f0",
       "target": "metalDesktop"
     },
     {
       "family": "material",
       "id": "physical#sidecar",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "material.physical.fmat.json",
       "stamp": "b6f67c94dad637aa",
       "target": "metalDesktop"
     },
     {
       "family": "material",
+      "id": "stylized",
+      "owner": "scene_3d",
+      "file": "material.stylized.index.json",
+      "stamp": "a780baaf52be4480",
+      "target": "metalDesktop"
+    },
+    {
+      "family": "material",
+      "id": "stylized#shaderbundle",
+      "owner": "scene_3d",
+      "file": "material.stylized.shaderbundle",
+      "stamp": "44c99dd3e754793d",
+      "target": "metalDesktop"
+    },
+    {
+      "family": "material",
+      "id": "stylized#sidecar",
+      "owner": "scene_3d",
+      "file": "material.stylized.fmat.json",
+      "stamp": "a3778ad70ef27dd3",
+      "target": "metalDesktop"
+    },
+    {
+      "family": "material",
       "id": "terrain",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "material.terrain.index.json",
-      "stamp": "1642b1b3f210f00b",
+      "stamp": "f99ff67a2ae71386",
       "target": "metalDesktop"
     },
     {
       "family": "material",
       "id": "terrain#shaderbundle",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "material.terrain.shaderbundle",
-      "stamp": "650dd74a1f5efafe",
+      "stamp": "5fa97540012e3d30",
       "target": "metalDesktop"
     },
     {
       "family": "material",
       "id": "terrain#sidecar",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "material.terrain.fmat.json",
       "stamp": "d581230c2ba8773a",
       "target": "metalDesktop"
@@ -53,41 +77,49 @@
     {
       "family": "shaderBundle",
       "id": "base",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "shaderbundle.base.shaderbundle",
-      "stamp": "7b9d9ac993621139",
+      "stamp": "9b454bdb4ebc5978",
       "target": "metalDesktop"
     },
     {
       "family": "shaderBundle",
       "id": "canvas",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "shaderbundle.canvas.shaderbundle",
-      "stamp": "efb66093734b2621",
+      "stamp": "09f9cd03577419c4",
       "target": "metalDesktop"
     },
     {
       "family": "shaderBundle",
       "id": "compute",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "shaderbundle.compute.shaderbundle",
-      "stamp": "a84848402595279a",
+      "stamp": "056d8b995c9cc261",
       "target": "metalDesktop"
     },
     {
       "family": "shaderBundle",
       "id": "parallax",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "shaderbundle.parallax.shaderbundle",
-      "stamp": "189aa47d6a6b4664",
+      "stamp": "76c023671af1fa87",
       "target": "metalDesktop"
     },
     {
       "family": "shaderBundle",
       "id": "points",
-      "owner": "scene3d",
+      "owner": "scene_3d",
       "file": "shaderbundle.points.shaderbundle",
-      "stamp": "e376f122527c642b",
+      "stamp": "fdd500d79553d0ce",
+      "target": "metalDesktop"
+    },
+    {
+      "family": "shaderBundle",
+      "id": "triplanar",
+      "owner": "scene_3d",
+      "file": "shaderbundle.triplanar.shaderbundle",
+      "stamp": "7e92a3a350564a0a",
       "target": "metalDesktop"
     }
   ]

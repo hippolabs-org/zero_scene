@@ -4,7 +4,7 @@ library;
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:scene3d/audio.dart';
+import 'package:scene_3d/audio.dart';
 import 'package:scene_audio/scene_audio.dart';
 import 'package:termui_audio/termui_audio.dart' as soloud;
 

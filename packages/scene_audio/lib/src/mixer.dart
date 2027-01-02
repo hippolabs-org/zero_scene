@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:scene3d/audio.dart';
+import 'package:scene_3d/audio.dart';
 import 'package:vector_math/vector_math.dart';
 
 /// What a backend needs to play one voice: a gain, a left-right position from

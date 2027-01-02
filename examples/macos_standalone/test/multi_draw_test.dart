@@ -17,7 +17,7 @@ void main() {
       final backend = installMetal(
         optimizations: MetalOptimization.values,
         root: Directory.current,
-        engine: Directory('../../packages/scene3d'),
+        engine: Directory('../../packages/scene_3d'),
       );
       await backend.initialize();
       if (!backend.supportsIndexedMultiDraw) {

@@ -15,7 +15,7 @@ void main() {
   setUpAll(() {
     backend = installMetal(
       root: Directory.current,
-      engine: Directory('../../packages/scene3d'),
+      engine: Directory('../../packages/scene_3d'),
       optimizations: MetalOptimization.values,
     );
     scene = MeshletScene(

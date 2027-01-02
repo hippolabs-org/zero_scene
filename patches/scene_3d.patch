@@ -1,8 +1,8 @@
-diff --git a/packages/scene3d/lib/scene.dart b/packages/scene3d/lib/scene.dart
-index e52305e..c6feb45 100644
---- a/packages/scene3d/lib/scene.dart
-+++ b/packages/scene3d/lib/scene.dart
-@@ -277,7 +277,8 @@ export 'src/geometry/splat_geometry.dart' show SplatCropMode;
+diff --git a/packages/scene_3d/lib/scene.dart b/packages/scene_3d/lib/scene.dart
+index 69c51a2..acf9db8 100644
+--- a/packages/scene_3d/lib/scene.dart
++++ b/packages/scene_3d/lib/scene.dart
+@@ -301,7 +301,8 @@ export 'src/geometry/splat_geometry.dart' show SplatCropMode;
  export 'src/splats/gaussian_splats.dart' show GaussianSplats;
  export 'src/splats/splat_codec.dart' show SplatFormat;
  export 'src/splats/splat_data.dart' show SplatColorSpace, SplatData;
@@ -12,10 +12,10 @@ index e52305e..c6feb45 100644
  export 'src/light.dart'
      show
          DirectionalLight,
-diff --git a/packages/scene3d/lib/src/components/instanced_mesh_component.dart b/packages/scene3d/lib/src/components/instanced_mesh_component.dart
-index 0d2aa06..c4168a0 100644
---- a/packages/scene3d/lib/src/components/instanced_mesh_component.dart
-+++ b/packages/scene3d/lib/src/components/instanced_mesh_component.dart
+diff --git a/packages/scene_3d/lib/src/components/instanced_mesh_component.dart b/packages/scene_3d/lib/src/components/instanced_mesh_component.dart
+index 332c34a..78b9b0e 100644
+--- a/packages/scene_3d/lib/src/components/instanced_mesh_component.dart
++++ b/packages/scene_3d/lib/src/components/instanced_mesh_component.dart
 @@ -123,6 +123,7 @@ class InstancedMeshComponent extends Component {
      item.instanceAttributeFloats = instancedMesh.instanceAttributeFloats;
      item.instanceWindingFlipped = instancedMesh.windingFlipped;
@@ -24,11 +24,11 @@ index 0d2aa06..c4168a0 100644
      item.sortTransparentInstances = instancedMesh.sortTransparentInstances;
      if (staticShadowChanged) {
        node.internalRenderScene?.markStaticShadowDirty();
-diff --git a/packages/scene3d/lib/src/geometry/geometry.dart b/packages/scene3d/lib/src/geometry/geometry.dart
-index 488bc9f..4a712f1 100644
---- a/packages/scene3d/lib/src/geometry/geometry.dart
-+++ b/packages/scene3d/lib/src/geometry/geometry.dart
-@@ -1270,14 +1270,24 @@ abstract class Geometry {
+diff --git a/packages/scene_3d/lib/src/geometry/geometry.dart b/packages/scene_3d/lib/src/geometry/geometry.dart
+index d5196db..a0d2785 100644
+--- a/packages/scene_3d/lib/src/geometry/geometry.dart
++++ b/packages/scene_3d/lib/src/geometry/geometry.dart
+@@ -1322,14 +1322,24 @@ abstract class Geometry {
      double depthBias = 0.0,
    });
  
@@ -61,7 +61,7 @@ index 488bc9f..4a712f1 100644
    @internal
    IndirectDrawBuffer? indirectDrawBuffer;
  
-@@ -1290,19 +1300,13 @@ abstract class Geometry {
+@@ -1342,19 +1352,13 @@ abstract class Geometry {
      final indirect = indirectDrawBuffer;
      if (indirect != null && _windowFirst == 0 && _windowCount == null) {
        if (gpu.supportsIndirectDraw) {
@@ -88,12 +88,12 @@ index 488bc9f..4a712f1 100644
          return;
        }
        if (_indices != null) {
-diff --git a/packages/scene3d/lib/src/instanced_mesh.dart b/packages/scene3d/lib/src/instanced_mesh.dart
-index fc6a782..02ca1c7 100644
---- a/packages/scene3d/lib/src/instanced_mesh.dart
-+++ b/packages/scene3d/lib/src/instanced_mesh.dart
-@@ -10,6 +10,53 @@ import 'package:scene3d/src/material/material.dart';
- import 'package:scene3d/src/mesh_draw.dart';
+diff --git a/packages/scene_3d/lib/src/instanced_mesh.dart b/packages/scene_3d/lib/src/instanced_mesh.dart
+index 1cb3faf..ad005b9 100644
+--- a/packages/scene_3d/lib/src/instanced_mesh.dart
++++ b/packages/scene_3d/lib/src/instanced_mesh.dart
+@@ -10,6 +10,53 @@ import 'package:scene_3d/src/material/material.dart';
+ import 'package:scene_3d/src/mesh_draw.dart';
  import 'package:vector_math/vector_math.dart';
  
 +/// Which depth data to use for GPU instance occlusion.
@@ -221,10 +221,10 @@ index fc6a782..02ca1c7 100644
  
    /// Whether translucent instances are sorted back to front before drawing.
    ///
-diff --git a/packages/scene3d/lib/src/render/draw_recorder.dart b/packages/scene3d/lib/src/render/draw_recorder.dart
-index 8219ba1..7465ed3 100644
---- a/packages/scene3d/lib/src/render/draw_recorder.dart
-+++ b/packages/scene3d/lib/src/render/draw_recorder.dart
+diff --git a/packages/scene_3d/lib/src/render/draw_recorder.dart b/packages/scene_3d/lib/src/render/draw_recorder.dart
+index f9a27bb..b8d5982 100644
+--- a/packages/scene_3d/lib/src/render/draw_recorder.dart
++++ b/packages/scene_3d/lib/src/render/draw_recorder.dart
 @@ -63,6 +63,9 @@ enum BatchBreakReason {
    /// This or the next item picks its instances or index range per draw
    /// (a [MeshDrawSelector]).
@@ -235,10 +235,10 @@ index 8219ba1..7465ed3 100644
  }
  
  /// What the encoder knows about the draw calls it is about to issue.
-diff --git a/packages/scene3d/lib/src/render/instance_batching.dart b/packages/scene3d/lib/src/render/instance_batching.dart
-index 79557b6..4a1c6b8 100644
---- a/packages/scene3d/lib/src/render/instance_batching.dart
-+++ b/packages/scene3d/lib/src/render/instance_batching.dart
+diff --git a/packages/scene_3d/lib/src/render/instance_batching.dart b/packages/scene_3d/lib/src/render/instance_batching.dart
+index 6f50347..100b392 100644
+--- a/packages/scene_3d/lib/src/render/instance_batching.dart
++++ b/packages/scene_3d/lib/src/render/instance_batching.dart
 @@ -19,6 +19,9 @@ abstract interface class OpaqueBatchRecord {
  
    /// Whether the item picks its instances or index range per draw.
@@ -275,27 +275,27 @@ index 79557b6..4a1c6b8 100644
    if (first.hasDrawSelector) return BatchBreakReason.drawSelector;
    if (next == null) return BatchBreakReason.none;
    if (!identical(first.pipeline, next.pipeline)) {
-diff --git a/packages/scene3d/lib/src/render/instance_culling.dart b/packages/scene3d/lib/src/render/instance_culling.dart
+diff --git a/packages/scene_3d/lib/src/render/instance_culling.dart b/packages/scene_3d/lib/src/render/instance_culling.dart
 new file mode 100644
-index 0000000..b13902c
+index 0000000..c60fb03
 --- /dev/null
-+++ b/packages/scene3d/lib/src/render/instance_culling.dart
++++ b/packages/scene_3d/lib/src/render/instance_culling.dart
 @@ -0,0 +1,260 @@
 +import 'dart:typed_data';
 +
-+import 'package:scene3d/src/geometry/geometry.dart';
-+import 'package:scene3d/src/geometry/vertex_layout.dart';
-+import 'package:scene3d/src/instanced_mesh.dart';
-+import 'package:scene3d/src/render/depth_raster.dart';
-+import 'package:scene3d/src/render/engine_compute_shaders.dart';
-+import 'package:scene3d/src/render/frame_transients.dart';
-+import 'package:scene3d/src/render/mesh_draw_selection.dart';
-+import 'package:scene3d/src/render/render_graph.dart';
-+import 'package:scene3d/src/render/render_scene.dart';
-+import 'package:scene3d/src/render/render_stats.dart';
-+import 'package:scene3d/src/render/uniform_slots.dart';
-+import 'package:scene3d/src/scene_encoder.dart' show tryResolvePipeline;
-+import 'package:scene3d/src/shaders.dart';
++import 'package:scene_3d/src/geometry/geometry.dart';
++import 'package:scene_3d/src/geometry/vertex_layout.dart';
++import 'package:scene_3d/src/instanced_mesh.dart';
++import 'package:scene_3d/src/render/depth_raster.dart';
++import 'package:scene_3d/src/render/engine_compute_shaders.dart';
++import 'package:scene_3d/src/render/frame_transients.dart';
++import 'package:scene_3d/src/render/mesh_draw_selection.dart';
++import 'package:scene_3d/src/render/render_graph.dart';
++import 'package:scene_3d/src/render/render_scene.dart';
++import 'package:scene_3d/src/render/render_stats.dart';
++import 'package:scene_3d/src/render/uniform_slots.dart';
++import 'package:scene_3d/src/scene_encoder.dart' show tryResolvePipeline;
++import 'package:scene_3d/src/shaders.dart';
 +import 'package:scene_core/src/base/foundation.dart';
 +import 'package:scene_core/src/base/geometry.dart';
 +import 'package:scene_core/src/gpu/gpu.dart' as gpu;
@@ -541,11 +541,11 @@ index 0000000..b13902c
 +    _planes[offset + 3] = plane.constant;
 +  }
 +}
-diff --git a/packages/scene3d/lib/src/render/instance_id_culling.dart b/packages/scene3d/lib/src/render/instance_id_culling.dart
+diff --git a/packages/scene_3d/lib/src/render/instance_id_culling.dart b/packages/scene_3d/lib/src/render/instance_id_culling.dart
 new file mode 100644
 index 0000000..a0bedc2
 --- /dev/null
-+++ b/packages/scene3d/lib/src/render/instance_id_culling.dart
++++ b/packages/scene_3d/lib/src/render/instance_id_culling.dart
 @@ -0,0 +1,542 @@
 +part of 'instance_culling.dart';
 +
@@ -1089,10 +1089,10 @@ index 0000000..a0bedc2
 +    return outputLevels;
 +  }
 +}
-diff --git a/packages/scene3d/lib/src/render/render_pass_compat.dart b/packages/scene3d/lib/src/render/render_pass_compat.dart
-index 98066a8..4008e38 100644
---- a/packages/scene3d/lib/src/render/render_pass_compat.dart
-+++ b/packages/scene3d/lib/src/render/render_pass_compat.dart
+diff --git a/packages/scene_3d/lib/src/render/render_pass_compat.dart b/packages/scene_3d/lib/src/render/render_pass_compat.dart
+index 5de6a3b..e010675 100644
+--- a/packages/scene_3d/lib/src/render/render_pass_compat.dart
++++ b/packages/scene_3d/lib/src/render/render_pass_compat.dart
 @@ -18,7 +18,7 @@ void bindIndexBufferCompat(
    int indexCount,
  ) => pass.bindIndexBuffer(bufferView, indexType);
@@ -1127,11 +1127,11 @@ index 98066a8..4008e38 100644
  void drawCompat(gpu.RenderPass pass, int vertexCount, {int instanceCount = 1}) {
    _countDraw(vertexCount, instanceCount, indexed: false);
    pass.draw(vertexCount, instanceCount: instanceCount);
-diff --git a/packages/scene3d/lib/src/render/render_scene.dart b/packages/scene3d/lib/src/render/render_scene.dart
-index dfb31bd..2930dc3 100644
---- a/packages/scene3d/lib/src/render/render_scene.dart
-+++ b/packages/scene3d/lib/src/render/render_scene.dart
-@@ -331,6 +331,15 @@ class RenderItem {
+diff --git a/packages/scene_3d/lib/src/render/render_scene.dart b/packages/scene_3d/lib/src/render/render_scene.dart
+index a179acd..1a3ca39 100644
+--- a/packages/scene_3d/lib/src/render/render_scene.dart
++++ b/packages/scene_3d/lib/src/render/render_scene.dart
+@@ -368,6 +368,15 @@ class RenderItem {
    /// Whether each instance is culled after this item's aggregate BVH test.
    bool cullInstances = false;
  
@@ -1147,7 +1147,7 @@ index dfb31bd..2930dc3 100644
    /// Whether translucent instances are sorted back to front within this item.
    bool sortTransparentInstances = true;
  
-@@ -360,6 +369,7 @@ class RenderItem {
+@@ -397,6 +406,7 @@ class RenderItem {
    /// instance layout, only the dirty index spans are repacked.
    @internal
    void refreshInstanceData({List<({int start, int end})>? dirtyRanges}) {
@@ -1155,11 +1155,11 @@ index dfb31bd..2930dc3 100644
      _depthFitInstanceBounds = null;
      final instances = instanceTransforms;
      final bounds = geometry.localBounds;
-diff --git a/packages/scene3d/lib/src/render/render_stats.dart b/packages/scene3d/lib/src/render/render_stats.dart
-index 24ef65c..958bf1b 100644
---- a/packages/scene3d/lib/src/render/render_stats.dart
-+++ b/packages/scene3d/lib/src/render/render_stats.dart
-@@ -21,17 +21,31 @@ class RenderCounters {
+diff --git a/packages/scene_3d/lib/src/render/render_stats.dart b/packages/scene_3d/lib/src/render/render_stats.dart
+index 2b629a4..59f037e 100644
+--- a/packages/scene_3d/lib/src/render/render_stats.dart
++++ b/packages/scene_3d/lib/src/render/render_stats.dart
+@@ -23,17 +23,31 @@ class RenderCounters {
    /// Draw calls issued (instanced draws count once).
    int draws = 0;
  
@@ -1193,7 +1193,7 @@ index 24ef65c..958bf1b 100644
    /// Items a frustum test rejected: a BVH subtree skipped whole, or the
    /// encoder's per-instance culling.
    int culled = 0;
-@@ -57,9 +71,13 @@ class RenderCounters {
+@@ -59,9 +73,13 @@ class RenderCounters {
  
    void reset() {
      draws = 0;
@@ -1207,7 +1207,7 @@ index 24ef65c..958bf1b 100644
      culled = 0;
      layerMasked = 0;
      pipelineRejected = 0;
-@@ -71,9 +89,13 @@ class RenderCounters {
+@@ -73,9 +91,13 @@ class RenderCounters {
  
    void copyFrom(RenderCounters other) {
      draws = other.draws;
@@ -1221,7 +1221,7 @@ index 24ef65c..958bf1b 100644
      culled = other.culled;
      layerMasked = other.layerMasked;
      pipelineRejected = other.pipelineRejected;
-@@ -86,9 +108,13 @@ class RenderCounters {
+@@ -88,9 +110,13 @@ class RenderCounters {
    /// Sets this to `now - start`.
    void setDelta(RenderCounters start, RenderCounters now) {
      draws = now.draws - start.draws;
@@ -1235,7 +1235,7 @@ index 24ef65c..958bf1b 100644
      culled = now.culled - start.culled;
      layerMasked = now.layerMasked - start.layerMasked;
      pipelineRejected = now.pipelineRejected - start.pipelineRejected;
-@@ -100,9 +126,13 @@ class RenderCounters {
+@@ -102,9 +128,13 @@ class RenderCounters {
  
    Map<String, int> toJson() => {
      'draws': draws,
@@ -1249,19 +1249,19 @@ index 24ef65c..958bf1b 100644
      'culled': culled,
      'layerMasked': layerMasked,
      'pipelineRejected': pipelineRejected,
-diff --git a/packages/scene3d/lib/src/render/scene_pass.dart b/packages/scene3d/lib/src/render/scene_pass.dart
-index 3f5bbae..63b6c08 100644
---- a/packages/scene3d/lib/src/render/scene_pass.dart
-+++ b/packages/scene3d/lib/src/render/scene_pass.dart
-@@ -20,6 +20,7 @@ import 'package:scene3d/src/render/render_pass_compat.dart';
- import 'package:scene3d/src/render/depth_prepass.dart';
- import 'package:scene3d/src/render/display_referred_pass.dart';
- import 'package:scene3d/src/render/irradiance_field.dart';
-+import 'package:scene3d/src/render/instance_culling.dart';
- import 'package:scene3d/src/render/render_graph.dart';
- import 'package:scene3d/src/render/render_layers.dart';
- import 'package:scene3d/src/render/render_profile.dart';
-@@ -318,30 +319,7 @@ class ScenePass extends RenderGraphPass {
+diff --git a/packages/scene_3d/lib/src/render/scene_pass.dart b/packages/scene_3d/lib/src/render/scene_pass.dart
+index c580c72..00fd128 100644
+--- a/packages/scene_3d/lib/src/render/scene_pass.dart
++++ b/packages/scene_3d/lib/src/render/scene_pass.dart
+@@ -22,6 +22,7 @@ import 'package:scene_3d/src/shader_chunks.dart';
+ import 'package:scene_3d/src/render/depth_prepass.dart';
+ import 'package:scene_3d/src/render/display_referred_pass.dart';
+ import 'package:scene_3d/src/render/irradiance_field.dart';
++import 'package:scene_3d/src/render/instance_culling.dart';
+ import 'package:scene_3d/src/render/render_graph.dart';
+ import 'package:scene_3d/src/render/render_layers.dart';
+ import 'package:scene_3d/src/render/render_profile.dart';
+@@ -330,31 +331,7 @@ class ScenePass extends RenderGraphPass {
              attachmentKey: attachmentKey,
            ),
          );
@@ -1271,7 +1271,8 @@ index 3f5bbae..63b6c08 100644
 -    // storage does not survive that, so those cases take device memory.
 -    // Shader-read usage is a separate question and only the capture path
 -    // samples it.
--    final keepDepth = capture || _displayReferredLayer;
+-    final keepDepth =
+-        capture || _displayReferredLayer || _orderIndependentLayer;
      final subPrefix = _isSubScene ? 'sub_' : '';
 -    final gpu.Texture? depth = _disableDepth
 -        ? null
@@ -1292,7 +1293,7 @@ index 3f5bbae..63b6c08 100644
      // Screen-reading translucent batches alternate between these targets so
      // each batch can sample the fully composed color behind it.
      final alternateColor = capture
-@@ -391,22 +369,6 @@ class ScenePass extends RenderGraphPass {
+@@ -404,22 +381,6 @@ class ScenePass extends RenderGraphPass {
        colorAttachment.resolveTexture = hdrColor;
        colorAttachment.storeAction = gpu.StoreAction.multisampleResolve;
      }
@@ -1315,7 +1316,7 @@ index 3f5bbae..63b6c08 100644
      final shadowAtlasTexture = context.blackboard.get<gpu.Texture>(
        kShadowMapBlackboardKey,
      );
-@@ -537,29 +499,18 @@ class ScenePass extends RenderGraphPass {
+@@ -550,29 +511,18 @@ class ScenePass extends RenderGraphPass {
      );
  
      final commandBuffer = context.beginCommandBuffer();
@@ -1356,10 +1357,12 @@ index 3f5bbae..63b6c08 100644
        context.transientsBuffer,
        _camera,
        _dimensions,
-@@ -572,6 +523,10 @@ class ScenePass extends RenderGraphPass {
+@@ -585,7 +535,11 @@ class ScenePass extends RenderGraphPass {
        debugView: _debugView,
        primaryView: _primaryView,
        cullingFrustum: _cullingFrustum,
+-      orderIndependentLayer: _orderIndependentLayer && depth != null,
++      orderIndependentLayer: _orderIndependentLayer && !_disableDepth,
 +      visibility: visibility,
 +      occlusionPool: !_enableMsaa && !_disableDepth
 +          ? context.texturePool
@@ -1367,16 +1370,16 @@ index 3f5bbae..63b6c08 100644
      );
      final excluded = _excludeNodes;
      void submitItem(RenderItem item) {
-@@ -581,7 +536,7 @@ class ScenePass extends RenderGraphPass {
+@@ -595,7 +549,7 @@ class ScenePass extends RenderGraphPass {
        encoder.submit(item);
      }
  
 -    final cullWatch = profileRendering ? (Stopwatch()..start()) : null;
 +    final cullWatch = Stopwatch()..start();
      if (_includeOffscreen) {
-       for (final item in _renderScene.items) {
-         submitItem(item);
-@@ -597,7 +552,95 @@ class ScenePass extends RenderGraphPass {
+       for (final item
+           in excluded == null ? _renderScene.items : _renderScene.sourceItems) {
+@@ -614,7 +568,97 @@ class ScenePass extends RenderGraphPass {
        activeRenderCounters.submitted += rejected;
        activeRenderCounters.culled += rejected;
      }
@@ -1390,7 +1393,8 @@ index 3f5bbae..63b6c08 100644
 +    // display-referred layer draws in a pass of its own. Tile-transient
 +    // storage does not survive that, so those cases take device memory.
 +    // A split opaque pass samples this depth once for the whole view.
-+    final keepDepth = capture || _displayReferredLayer || split;
++    final keepDepth =
++        capture || _displayReferredLayer || _orderIndependentLayer || split;
 +    final gpu.Texture? depth = _disableDepth
 +        ? null
 +        : (_externalDepth ??
@@ -1462,7 +1466,8 @@ index 3f5bbae..63b6c08 100644
 +          depthStencilAttachment: gpu.DepthStencilAttachment(
 +            texture: depth,
 +            depthLoadAction: gpu.LoadAction.load,
-+            depthStoreAction: capture || _displayReferredLayer
++            depthStoreAction:
++                capture || _displayReferredLayer || _orderIndependentLayer
 +                ? gpu.StoreAction.store
 +                : gpu.StoreAction.dontCare,
 +          ),
@@ -1473,7 +1478,7 @@ index 3f5bbae..63b6c08 100644
  
      if (!capture || !encoder.hasPendingSceneColorReaders) {
        final flushWatch = profileRendering ? (Stopwatch()..start()) : null;
-@@ -615,7 +658,7 @@ class ScenePass extends RenderGraphPass {
+@@ -632,7 +676,7 @@ class ScenePass extends RenderGraphPass {
        flushWatch?.stop();
        if (profileRendering) {
          _recordProfile(
@@ -1482,7 +1487,7 @@ index 3f5bbae..63b6c08 100644
            flushWatch!.elapsedMicroseconds,
          );
        }
-@@ -798,7 +841,7 @@ class ScenePass extends RenderGraphPass {
+@@ -817,7 +861,7 @@ class ScenePass extends RenderGraphPass {
      flushWatch?.stop();
      if (profileRendering) {
        _recordProfile(
@@ -1491,22 +1496,23 @@ index 3f5bbae..63b6c08 100644
          flushWatch?.elapsedMicroseconds ?? 0,
        );
      }
-diff --git a/packages/scene3d/lib/src/scene_encoder.dart b/packages/scene3d/lib/src/scene_encoder.dart
-index e2064c7..bbddcfa 100644
---- a/packages/scene3d/lib/src/scene_encoder.dart
-+++ b/packages/scene3d/lib/src/scene_encoder.dart
-@@ -28,8 +28,10 @@ import 'package:scene3d/src/render/draw_recorder.dart';
- import 'package:scene3d/src/mesh_draw.dart';
- import 'package:scene3d/src/render/mesh_draw_selection.dart';
- import 'package:scene3d/src/render/instance_packing.dart';
-+import 'package:scene3d/src/render/instance_culling.dart';
- import 'package:scene3d/src/render/lod.dart';
- import 'package:scene3d/src/render/render_scene.dart';
-+import 'package:scene3d/src/render/render_graph.dart' show TransientTexturePool;
- import 'package:scene3d/src/render/render_profile.dart';
- import 'package:scene3d/src/render/render_stats.dart';
- import 'package:scene3d/src/render/viewport_camera.dart';
-@@ -63,6 +65,9 @@ base class _OpaqueRecord implements OpaqueBatchRecord {
+diff --git a/packages/scene_3d/lib/src/scene_encoder.dart b/packages/scene_3d/lib/src/scene_encoder.dart
+index bebfa2f..82f89da 100644
+--- a/packages/scene_3d/lib/src/scene_encoder.dart
++++ b/packages/scene_3d/lib/src/scene_encoder.dart
+@@ -29,8 +29,11 @@ import 'package:scene_3d/src/render/draw_recorder.dart';
+ import 'package:scene_3d/src/mesh_draw.dart';
+ import 'package:scene_3d/src/render/mesh_draw_selection.dart';
+ import 'package:scene_3d/src/render/instance_packing.dart';
++import 'package:scene_3d/src/render/instance_culling.dart';
+ import 'package:scene_3d/src/render/lod.dart';
+ import 'package:scene_3d/src/render/render_scene.dart';
++import 'package:scene_3d/src/render/render_graph.dart'
++    show TransientTexturePool;
+ import 'package:scene_3d/src/render/render_profile.dart';
+ import 'package:scene_3d/src/render/render_stats.dart';
+ import 'package:scene_3d/src/render/viewport_camera.dart';
+@@ -66,6 +69,9 @@ base class _OpaqueRecord implements OpaqueBatchRecord {
    RenderItem get item => _item!;
    @override
    bool get hasDrawSelector => hasMeshDrawSelector(item);
@@ -1516,7 +1522,7 @@ index e2064c7..bbddcfa 100644
    // The geometry and material to draw, which differ from the item's own when
    // a level of detail was selected.
    Geometry? _geometry;
-@@ -127,6 +132,7 @@ base class _OpaqueRecord implements OpaqueBatchRecord {
+@@ -130,6 +136,7 @@ base class _OpaqueRecord implements OpaqueBatchRecord {
    Object? get morphWeights => item.morphWeights;
  
    void release() {
@@ -1524,7 +1530,7 @@ index e2064c7..bbddcfa 100644
      _item = null;
      _geometry = null;
      _material = null;
-@@ -753,13 +759,18 @@ void drawOrRejectPipeline(
+@@ -760,13 +767,18 @@ void drawOrRejectPipeline(
    gpu.RenderPipeline? pipeline, {
    int instanceCount = 1,
    Material? material,
@@ -1544,7 +1550,7 @@ index e2064c7..bbddcfa 100644
    } on gpu.PipelinePending {
      if (pipeline == null) rethrow;
      _heldPipelines.add(pipeline);
-@@ -841,7 +852,7 @@ base class SceneEncoder {
+@@ -848,7 +860,7 @@ base class SceneEncoder {
    int _opaqueSortMicros = 0;
    int _opaqueEncodeMicros = 0;
  
@@ -1553,7 +1559,7 @@ index e2064c7..bbddcfa 100644
    /// transient uniforms from [transientsBuffer].
    ///
    /// `dimensions` is the viewport size used to derive the camera's view
-@@ -849,7 +860,7 @@ base class SceneEncoder {
+@@ -856,7 +868,7 @@ base class SceneEncoder {
    /// lights, passed to each material's `bind`. The render pass is
    /// configured for the opaque phase (depth writes on, blending off).
    SceneEncoder(
@@ -1562,19 +1568,19 @@ index e2064c7..bbddcfa 100644
      TransientWriter transientsBuffer,
      this._camera,
      this._dimensions,
-@@ -862,8 +873,9 @@ base class SceneEncoder {
-     DebugViewFrame? debugView,
+@@ -870,8 +882,9 @@ base class SceneEncoder {
      bool primaryView = true,
      Frustum? cullingFrustum,
+     bool orderIndependentLayer = false,
 -  }) : _renderPass = renderPass,
 -       _transientsBuffer = transientsBuffer,
 +    this.occlusionPool,
 +    this.visibility,
 +  }) : _transientsBuffer = transientsBuffer,
         _debugView = debugView,
-        _primaryView = primaryView {
-     currentSceneEncoderViewport = _dimensions;
-@@ -881,13 +893,30 @@ base class SceneEncoder {
+        _primaryView = primaryView,
+        _orderIndependentLayer = orderIndependentLayer {
+@@ -890,13 +903,30 @@ base class SceneEncoder {
      // their highest-detail level.
      final projection = ProjectionParams.of(_camera.projection, _dimensions);
      _lodProjection = projection.scaleY > 0.0 ? projection : null;
@@ -1606,7 +1612,7 @@ index e2064c7..bbddcfa 100644
    final Camera _camera;
    late final Vector3 _cameraPosition;
    late final Vector3 _cameraForward;
-@@ -964,7 +993,8 @@ base class SceneEncoder {
+@@ -988,7 +1018,8 @@ base class SceneEncoder {
    final List<Plane> _cullingPlanes;
    final bool _cullInstances;
    // Not final because opaque and translucent draws can use separate passes.
@@ -1616,13 +1622,17 @@ index e2064c7..bbddcfa 100644
    final TransientWriter _transientsBuffer;
    // The view-projection draws rasterize with (see DepthRaster); culling uses
    // [frustum], built from the standard mapping.
-@@ -1050,7 +1080,23 @@ base class SceneEncoder {
+@@ -1080,7 +1111,27 @@ base class SceneEncoder {
        activeDrawRecorder?.onSkip(item, DrawSkipReason.layerMasked);
        return;
      }
 -    if (_cullInstances) {
 +    final indirect =
-+        _cullInstances && item.gpuCullInstances && _cullingPlanes.isEmpty
++        _cullInstances &&
++            item.gpuCullInstances &&
++            _cullingPlanes.isEmpty &&
++            // A clipped draw needs a coverage pre-draw over the same instances.
++            !(clipInUse && FrameClip.current.clips(item.material))
 +        ? InstanceCulling.encode(
 +            _commands,
 +            item,
@@ -1641,7 +1651,7 @@ index e2064c7..bbddcfa 100644
        if (!item.cullVisibleInstances(frustum, _cullingPlanes)) {
          activeRenderCounters.culled++;
          activeDrawRecorder?.onSkip(item, DrawSkipReason.frustumCulled);
-@@ -1078,7 +1124,13 @@ base class SceneEncoder {
+@@ -1108,7 +1159,13 @@ base class SceneEncoder {
        }
        return;
      }
@@ -1656,7 +1666,7 @@ index e2064c7..bbddcfa 100644
    }
  
    // What the last recorded draw resolved, for the next draw of the same mesh.
-@@ -1095,8 +1147,9 @@ base class SceneEncoder {
+@@ -1125,8 +1182,9 @@ base class SceneEncoder {
      RenderItem item,
      Geometry geometry,
      Material material,
@@ -1668,7 +1678,7 @@ index e2064c7..bbddcfa 100644
      // Whether the node receives shadows decides whether the draw needs the
      // shadow features, so it must reach the material before the shader pick.
      material.drawReceivesShadows = item.receivesShadows;
-@@ -1109,7 +1162,8 @@ base class SceneEncoder {
+@@ -1139,7 +1197,8 @@ base class SceneEncoder {
      final gpu.RenderPipeline? pipeline;
      // A run of draws of one mesh picks the same shaders, layout and pipeline
      // every time, so the draw after the first reuses what it found.
@@ -1678,7 +1688,7 @@ index e2064c7..bbddcfa 100644
          identical(material, _lastMaterial) &&
          item.receivesShadows == _lastReceivesShadows &&
          fallback == _lastFallback) {
-@@ -1125,17 +1179,20 @@ base class SceneEncoder {
+@@ -1155,17 +1214,20 @@ base class SceneEncoder {
          return;
        }
        materialVertex = material.vertexShaderForGeometry(geometry);
@@ -1704,7 +1714,7 @@ index e2064c7..bbddcfa 100644
        pipeline =
            cachedRenderPipeline(vertexShader, fragmentShader, vertexLayout) ??
            _resolveRecordPipeline(
-@@ -1146,7 +1203,7 @@ base class SceneEncoder {
+@@ -1176,7 +1238,7 @@ base class SceneEncoder {
              geometry,
            );
        // A pipeline that was put off or refused is asked for again.
@@ -1713,7 +1723,7 @@ index e2064c7..bbddcfa 100644
          _lastGeometry = geometry;
          _lastMaterial = material;
          _lastReceivesShadows = item.receivesShadows;
-@@ -1206,7 +1263,7 @@ base class SceneEncoder {
+@@ -1248,7 +1310,7 @@ base class SceneEncoder {
            coveragePipeline,
            identityHashCode(pipeline),
            item.windingFor(geometry),
@@ -1722,7 +1732,7 @@ index e2064c7..bbddcfa 100644
        );
        return;
      }
-@@ -1808,6 +1865,7 @@ base class SceneEncoder {
+@@ -1913,6 +1975,7 @@ base class SceneEncoder {
      Geometry geometry,
      Material material, {
      int instanceCount = 1,
@@ -1730,7 +1740,7 @@ index e2064c7..bbddcfa 100644
    }) {
      if (profileRendering) {
        _encodedDraws++;
-@@ -1818,6 +1876,7 @@ base class SceneEncoder {
+@@ -1923,6 +1986,7 @@ base class SceneEncoder {
        geometry,
        _boundPipeline,
        instanceCount: instanceCount,
@@ -1738,7 +1748,7 @@ index e2064c7..bbddcfa 100644
        material: material,
      );
    }
-@@ -2011,6 +2070,7 @@ base class SceneEncoder {
+@@ -2116,6 +2180,7 @@ base class SceneEncoder {
      List<Vector4> colors,
      bool windingFlipped,
      double fade, {
@@ -1746,7 +1756,7 @@ index e2064c7..bbddcfa 100644
      List<bool>? instanceWindingFlipped,
      List<int>? instanceIndices,
      Vector3? sortBackToFrontFrom,
-@@ -2041,6 +2101,7 @@ base class SceneEncoder {
+@@ -2146,6 +2211,7 @@ base class SceneEncoder {
            windingFlipped,
            fade,
            instanceWindingFlipped: instanceWindingFlipped,
@@ -1754,7 +1764,7 @@ index e2064c7..bbddcfa 100644
            instanceIndices: instanceIndices,
            sortBackToFrontFrom: sortBackToFrontFrom,
            packedWorldData: packedWorldData,
-@@ -2076,6 +2137,7 @@ base class SceneEncoder {
+@@ -2181,6 +2247,7 @@ base class SceneEncoder {
          windingFlipped,
          fade,
          instanceWindingFlipped: instanceWindingFlipped,
@@ -1762,7 +1772,7 @@ index e2064c7..bbddcfa 100644
          instanceIndices: instanceIndices,
          sortBackToFrontFrom: sortBackToFrontFrom,
          packedWorldData: packedWorldData,
-@@ -2101,6 +2163,7 @@ base class SceneEncoder {
+@@ -2206,6 +2273,7 @@ base class SceneEncoder {
      List<Vector4> colors,
      bool windingFlipped,
      double fade, {
@@ -1770,7 +1780,7 @@ index e2064c7..bbddcfa 100644
      List<bool>? instanceWindingFlipped,
      List<int>? instanceIndices,
      Vector3? sortBackToFrontFrom,
-@@ -2164,7 +2227,28 @@ base class SceneEncoder {
+@@ -2269,7 +2337,28 @@ base class SceneEncoder {
        return;
      }
  
@@ -1800,7 +1810,7 @@ index e2064c7..bbddcfa 100644
      if (sortBackToFrontFrom == null &&
          allInstances &&
          packedWorldData != null &&
-@@ -2524,6 +2608,7 @@ base class SceneEncoder {
+@@ -2817,6 +2906,7 @@ base class SceneEncoder {
          record.windingFlipped,
          fade,
          instanceWindingFlipped: item.instanceWindingFlipped,
@@ -1808,10 +1818,10 @@ index e2064c7..bbddcfa 100644
          instanceIndices: item.visibleInstanceIndices,
          packedWorldData: record.windingFlipped == item.windingFlipped
              ? item.instanceWorldData
-diff --git a/packages/scene3d/shaders/compute.shaderbundle.json b/packages/scene3d/shaders/compute.shaderbundle.json
+diff --git a/packages/scene_3d/shaders/compute.shaderbundle.json b/packages/scene_3d/shaders/compute.shaderbundle.json
 index 38405c1..7b7f965 100644
---- a/packages/scene3d/shaders/compute.shaderbundle.json
-+++ b/packages/scene3d/shaders/compute.shaderbundle.json
+--- a/packages/scene_3d/shaders/compute.shaderbundle.json
++++ b/packages/scene_3d/shaders/compute.shaderbundle.json
 @@ -1,4 +1,20 @@
  {
 +  "InstanceIdVertex": {
@@ -1833,11 +1843,11 @@ index 38405c1..7b7f965 100644
    "SkinVertices": {
      "type": "compute",
      "file": "shaders/flutter_scene_skin_vertices.comp"
-diff --git a/packages/scene3d/shaders/flutter_scene_cull_instance_ids.comp b/packages/scene3d/shaders/flutter_scene_cull_instance_ids.comp
+diff --git a/packages/scene_3d/shaders/flutter_scene_cull_instance_ids.comp b/packages/scene_3d/shaders/flutter_scene_cull_instance_ids.comp
 new file mode 100644
 index 0000000..f6268c1
 --- /dev/null
-+++ b/packages/scene3d/shaders/flutter_scene_cull_instance_ids.comp
++++ b/packages/scene_3d/shaders/flutter_scene_cull_instance_ids.comp
 @@ -0,0 +1,163 @@
 +// One output range per detail level, each large enough for every candidate.
 +// The ranges feed a uint instance-rate vertex attribute directly.
@@ -2002,11 +2012,11 @@ index 0000000..f6268c1
 +  }
 +  Emit(id, lod, lod);
 +}
-diff --git a/packages/scene3d/shaders/flutter_scene_cull_instances.comp b/packages/scene3d/shaders/flutter_scene_cull_instances.comp
+diff --git a/packages/scene_3d/shaders/flutter_scene_cull_instances.comp b/packages/scene_3d/shaders/flutter_scene_cull_instances.comp
 new file mode 100644
 index 0000000..2fa2894
 --- /dev/null
-+++ b/packages/scene3d/shaders/flutter_scene_cull_instances.comp
++++ b/packages/scene_3d/shaders/flutter_scene_cull_instances.comp
 @@ -0,0 +1,51 @@
 +// The two dispatches share a pipeline. The first initializes the indirect
 +// command, the second tests the same world AABBs as RenderItem and appends
@@ -2059,11 +2069,11 @@ index 0000000..2fa2894
 +    compacted.data[dst * stride + i] = records.data[id * stride + i];
 +  }
 +}
-diff --git a/packages/scene3d/shaders/flutter_scene_instance_id.vert b/packages/scene3d/shaders/flutter_scene_instance_id.vert
+diff --git a/packages/scene_3d/shaders/flutter_scene_instance_id.vert b/packages/scene_3d/shaders/flutter_scene_instance_id.vert
 new file mode 100644
 index 0000000..db0b629
 --- /dev/null
-+++ b/packages/scene3d/shaders/flutter_scene_instance_id.vert
++++ b/packages/scene_3d/shaders/flutter_scene_instance_id.vert
 @@ -0,0 +1,7 @@
 +// Vertex pulling for the fixed, twenty-float world transform + tint layout.
 +// The legacy GL variants cannot bind storage buffers or run GPU culling.
@@ -2072,11 +2082,11 @@ index 0000000..db0b629
 +#endif
 +#include <material_vertex.glsl>
 +#include <flutter_scene_unskinned_body.glsl>
-diff --git a/packages/scene3d/shaders/flutter_scene_reduce_instance_depth.comp b/packages/scene3d/shaders/flutter_scene_reduce_instance_depth.comp
+diff --git a/packages/scene_3d/shaders/flutter_scene_reduce_instance_depth.comp b/packages/scene_3d/shaders/flutter_scene_reduce_instance_depth.comp
 new file mode 100644
 index 0000000..0e0b438
 --- /dev/null
-+++ b/packages/scene3d/shaders/flutter_scene_reduce_instance_depth.comp
++++ b/packages/scene_3d/shaders/flutter_scene_reduce_instance_depth.comp
 @@ -0,0 +1,56 @@
 +// One 8x8 workgroup owns a 32x32 source tile and all five of its levels.
 +// Clamp edge samples, but only write valid cells of the packed hierarchy.
@@ -2134,10 +2144,10 @@ index 0000000..0e0b438
 +    }
 +  }
 +}
-diff --git a/packages/scene3d/shaders/flutter_scene_unskinned_body.glsl b/packages/scene3d/shaders/flutter_scene_unskinned_body.glsl
-index f72a70d..7017efc 100644
---- a/packages/scene3d/shaders/flutter_scene_unskinned_body.glsl
-+++ b/packages/scene3d/shaders/flutter_scene_unskinned_body.glsl
+diff --git a/packages/scene_3d/shaders/flutter_scene_unskinned_body.glsl b/packages/scene_3d/shaders/flutter_scene_unskinned_body.glsl
+index 378e972..190324f 100644
+--- a/packages/scene_3d/shaders/flutter_scene_unskinned_body.glsl
++++ b/packages/scene_3d/shaders/flutter_scene_unskinned_body.glsl
 @@ -32,11 +32,18 @@ in vec4 tangent;
  // Instance-rate model matrix columns (vertex buffer slot 1, advanced once
  // per instance). Non-instanced draws bind a single-element buffer holding

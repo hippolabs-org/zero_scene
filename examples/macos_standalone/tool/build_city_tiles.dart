@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene3d/src/canvas/earcut.dart';
+import 'package:scene_3d/src/canvas/earcut.dart';
 import 'package:scene_vegetation/scene_vegetation.dart';
 import 'package:vector_math/vector_math.dart' show Vector3;
 import '../bin/downtown_terrain.dart' as terrain;

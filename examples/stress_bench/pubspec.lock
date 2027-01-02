@@ -105,7 +105,7 @@ packages:
       path: "../../third_party/flutter_scene/packages/flutter_scene"
       relative: true
     source: path
-    version: "0.25.3"
+    version: "0.25.4"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -206,20 +206,20 @@ packages:
       relative: true
     source: path
     version: "0.5.1"
-  scene3d:
+  scene_3d:
     dependency: "direct main"
     description:
-      path: "../../packages/scene3d"
+      path: "../../packages/scene_3d"
       relative: true
     source: path
-    version: "0.25.3"
+    version: "0.25.4"
   scene_core:
     dependency: "direct main"
     description:
       path: "../../third_party/flutter_scene/packages/scene_core"
       relative: true
     source: path
-    version: "0.25.3"
+    version: "0.25.4"
   scene_text:
     dependency: "direct overridden"
     description:

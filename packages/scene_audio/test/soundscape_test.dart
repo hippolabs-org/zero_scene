@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene3d/audio.dart';
+import 'package:scene_3d/audio.dart';
 import 'package:scene_audio/scene_audio.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart';

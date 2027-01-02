@@ -20,7 +20,7 @@ Future<void> main(List<String> args) async {
   final backend = installMetal(
     optimizations: options,
     root: Directory.current,
-    engine: Directory('../../packages/scene3d'),
+    engine: Directory('../../packages/scene_3d'),
     shaderDirectory: Directory('../../packages/scene_metal/assets/macos'),
   );
   print('Metal: ${backend.deviceName}');

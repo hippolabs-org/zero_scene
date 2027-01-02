@@ -26,7 +26,7 @@ distant tree from there on. Reflections use the `TreeCrown`.
 
 `installMetal` installs the host and GPU backend before `Scene.preload()`.
 The host resolves app assets from the working directory and engine assets
-from the scene3d package. The host exposes [the packaged shaders](assets/macos)
+from the scene_3d package. The host exposes [the packaged shaders](assets/macos)
 through Scene's existing asset manifest. Each compressed bundle contains
 Metal Shading Language source and reflection metadata for macOS. The host
 decompresses bundles on demand. A matching app-generated asset overrides

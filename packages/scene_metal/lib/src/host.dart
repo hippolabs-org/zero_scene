@@ -28,7 +28,7 @@ final class _Files extends AssetSource {
 
   @override
   Future<ByteData> load(String key) async {
-    const prefix = 'packages/scene3d/';
+    const prefix = 'packages/scene_3d/';
     final uri = Uri.parse(key);
     if (uri.hasScheme ||
         uri.hasAuthority ||

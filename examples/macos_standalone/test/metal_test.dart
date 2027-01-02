@@ -12,7 +12,7 @@ import 'package:zero_scene_gpu/gpu_backend.dart' as gpu;
 import 'package:scene_core/src/generated_assets/generated_assets.dart';
 // Inspect the raw test fixtures, including targets the renderer never loads.
 import 'package:scene_core/src/gpu/web/shader_bundle.dart' as fb;
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 import 'package:scene_metal/scene_metal.dart';
 import 'package:stress_scenes/column_field.dart';
 import 'package:stress_scenes/orrery.dart';
@@ -26,7 +26,7 @@ void main() {
   late MetalBackend backend;
   setUpAll(() async {
     final engine = (await Isolate.resolvePackageUri(
-      Uri.parse('package:scene3d/scene.dart'),
+      Uri.parse('package:scene_3d/scene.dart'),
     ))!;
     backend = installMetal(
       optimizations: MetalOptimization.values,
@@ -75,7 +75,9 @@ void main() {
         'compute',
         'parallax',
         'points',
+        'triplanar',
         'physical#shaderbundle',
+        'stylized#shaderbundle',
         'terrain#shaderbundle',
       });
     },
@@ -227,6 +229,38 @@ void main() {
       },
     );
   }
+  test('a clipped InstancedMesh is cut the same with GPU culling on', () async {
+    final target = ExternalRenderTarget.allocate(width: 385, height: 257);
+    addTearDown(() => backend.host.releaseTexture(target.color));
+    Future<Uint8List> render({required bool gpu, required bool clip}) async {
+      final city = InstancedCity(
+        gpuCulling: gpu,
+        visibility: gpu ? CityVisibility.temporal : null,
+        side: 64,
+      );
+      addTearDown(city.scene.dispose);
+      city.scene.antiAliasingMode = AntiAliasingMode.none;
+      if (clip) {
+        city.scene.clipPlanes = [Plane.normalconstant(Vector3(0, -1, 0), 2)];
+      }
+      city.scene.update(1 / 60);
+      final frame = city.scene.renderViewsToTargets([
+        RenderViewGroup([
+          RenderView(camera: city.camera, externalTarget: target),
+        ]),
+      ]);
+      await frame.whenGpuDone;
+      final counters = city.scene.renderStats.latest!.counters;
+      // Clip planes need a coverage draw, so these draws stay on the CPU path.
+      expect(counters.indirectDraws, gpu && !clip ? isPositive : 0);
+      return backend.readTextureAsync(target.color);
+    }
+
+    final cut = await render(gpu: false, clip: true);
+    expect(await render(gpu: true, clip: true), cut);
+    expect(await render(gpu: true, clip: false), isNot(cut));
+  });
+
   for (final city in [false, true]) {
     final mode = city ? 'city' : 'field';
     test(

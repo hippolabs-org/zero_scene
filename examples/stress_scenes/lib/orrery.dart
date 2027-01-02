@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 import 'package:vector_math/vector_math.dart';
 
 /// An animated brass orrery, built entirely from Scene primitives.

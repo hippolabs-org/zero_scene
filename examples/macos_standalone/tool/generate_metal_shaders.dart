@@ -7,9 +7,9 @@ import 'dart:isolate';
 
 import 'package:code_assets/code_assets.dart';
 import 'package:hooks/hooks.dart';
-import 'package:scene3d/build_hooks.dart';
-import 'package:scene3d/src/generated_assets/generated_file_names.dart';
-import 'package:scene3d/src/generated_assets/generated_tree.dart';
+import 'package:scene_3d/build_hooks.dart';
+import 'package:scene_3d/src/generated_assets/generated_file_names.dart';
+import 'package:scene_3d/src/generated_assets/generated_tree.dart';
 import 'package:scene_core/src/generated_assets/generated_assets.dart';
 
 Future<void> main() async {

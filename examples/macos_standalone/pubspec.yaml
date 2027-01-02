@@ -12,8 +12,8 @@ dependencies:
     path: ../stress_scenes
   scene_core:
     path: ../../third_party/flutter_scene/packages/scene_core
-  scene3d:
-    path: ../../packages/scene3d
+  scene_3d:
+    path: ../../packages/scene_3d
   scene_groom:
     path: ../../packages/scene_groom
   scene_vegetation:
@@ -47,5 +47,5 @@ dependency_overrides:
     path: ../../third_party/flutter_scene/packages/scene_core
   scene_text:
     path: ../../third_party/flutter_scene/packages/scene_text
-  scene3d:
-    path: ../../packages/scene3d
+  scene_3d:
+    path: ../../packages/scene_3d

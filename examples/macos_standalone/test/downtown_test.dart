@@ -20,7 +20,7 @@ import '../tool/build_lidar.dart' as survey;
 void main() {
   late final backend = installMetal(
     root: Directory.current,
-    engine: Directory('../../packages/scene3d'),
+    engine: Directory('../../packages/scene_3d'),
     optimizations: MetalOptimization.values,
   );
   test('downtown switches isolate a variant and can override the defaults', () {

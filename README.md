@@ -87,7 +87,7 @@ Read the [benchmark methodology](examples/macos_standalone/README.md#compare-bac
 
 This experiment started in [flutter_scene#790](https://github.com/bdero/flutter_scene/pull/790) at [1f9905a1](https://github.com/bdero/flutter_scene/commit/1f9905a1a5613aca3ac7cf90f84a057349e94f66). It keeps the upstream checkout clean.
 
-- [third_party/flutter_scene](third_party/flutter_scene) pins upstream master at [246f7207](https://github.com/bdero/flutter_scene/commit/246f72079d7b437295581b0d3c41349d4f92ce38) using a Git submodule.
+- [third_party/flutter_scene](third_party/flutter_scene) pins upstream master at [fb9ca6e5](https://github.com/bdero/flutter_scene/commit/fb9ca6e57cda9470098c0c94a8011a3fa3346510) using a Git submodule.
 - [zero_scene_gpu](packages/zero_scene_gpu) imports the pinned internal GPU interfaces and supplies the experimental indexed draw helpers. These interfaces are internal to Scene and may change between upstream revisions.
 - [zero_scene_renderer](packages/zero_scene_renderer) schedules render passes and partitions indexed geometry into meshlets in plain Dart.
 - [scene_groom](packages/scene_groom) defines strands, guides and surface attachments in pure Dart. The [park puppy](examples/macos_standalone/PARK.md) uses it for fur.
@@ -96,9 +96,9 @@ This experiment started in [flutter_scene#790](https://github.com/bdero/flutter_
 - [scene_audio](packages/scene_audio) generates sounds in Dart and places them around the camera. [scene_audio_soloud](packages/scene_audio_soloud) plays them through SoLoud without Flutter. See [the sound guide](examples/macos_standalone/SOUND.md).
 - [scene_formats_groom](packages/scene_formats_groom) reads and writes procedural surface groom recipes. It is an optional dependency for apps that load coat assets.
 - [scene_metal](packages/scene_metal/README.md) includes the [Metal bindings](packages/scene_metal/lib/src/metal), backend, native command encoder, macOS host and packaged shaders.
-- [Bootstrap](tool/bootstrap.dart) extracts the pinned `scene3d` into an ignored directory under `packages/` and applies [the renderer patch](patches/scene3d.patch). Both benchmark hosts use this copy. The patch carries GPU instance culling, indirect draws, LOD and Hi-Z from the experiment. The depth sampling path is enabled only on this Metal backend.
+- [Bootstrap](tool/bootstrap.dart) extracts the pinned `scene_3d` into an ignored directory under `packages/` and applies [the renderer patch](patches/scene_3d.patch). Both benchmark hosts use this copy. The patch carries GPU instance culling, indirect draws, LOD and Hi-Z from the experiment. The depth sampling path is enabled only on this Metal backend.
 
-When changing the upstream pin or patch, move the generated `packages/scene3d` aside, rerun bootstrap and run `dart pub get` in the example. Preserve renderer edits in the patch. [Regenerate the shader bundles](examples/macos_standalone/README.md#updating-the-shaders) when shader inputs change.
+When changing the upstream pin or patch, move the generated `packages/scene_3d` aside, rerun bootstrap and run `dart pub get` in the example. Preserve renderer edits in the patch. [Regenerate the shader bundles](examples/macos_standalone/README.md#updating-the-shaders) when shader inputs change.
 
 ## Feedback
 

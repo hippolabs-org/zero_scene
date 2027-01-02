@@ -2,8 +2,8 @@
 import 'dart:io';
 
 const upstream = 'third_party/flutter_scene';
-const package = 'packages/scene3d';
-const patch = 'patches/scene3d.patch';
+const package = 'packages/scene_3d';
+const patch = 'patches/scene_3d.patch';
 
 String run(String program, List<String> args, {String? cwd}) {
   final result = Process.runSync(program, args, workingDirectory: cwd);
@@ -36,9 +36,9 @@ void main() {
   }
 
   // Stage on the same volume so a failed extraction never leaves half a package.
-  final tmp = Directory('packages').createTempSync('.scene3d-').absolute;
+  final tmp = Directory('packages').createTempSync('.scene_3d-').absolute;
   try {
-    final archive = '${tmp.path}/scene3d.tar';
+    final archive = '${tmp.path}/scene_3d.tar';
     run('git', [
       'archive',
       '--format=tar',

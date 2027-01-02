@@ -8,7 +8,7 @@ import 'package:stress_scenes/draw_calls.dart';
 Future<void> main(List<String> args) async {
   final backend = installMetal(
     root: Directory.current,
-    engine: Directory('../../packages/scene3d'),
+    engine: Directory('../../packages/scene_3d'),
     optimizations: [MetalOptimization.qos, MetalOptimization.bindings],
   );
   await backend.initialize();

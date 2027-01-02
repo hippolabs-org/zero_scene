@@ -4,7 +4,7 @@ import 'dart:isolate';
 import 'package:scene_metal/launcher.dart';
 import 'package:image/image.dart' as img;
 import 'package:zero_scene_gpu/gpu_backend.dart' as gpu;
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 import 'package:scene_metal/scene_metal.dart';
 import 'package:stress_scenes/column_field.dart' show fieldSide;
 import 'package:stress_scenes/orrery.dart';
@@ -32,9 +32,9 @@ Future<void> _render(List<String> args) async {
     Platform.resolvedExecutable,
   ).uri.resolve('../Resources/');
   final engine = isMetalWindowHost
-      ? resources.resolve('scene3d/')
+      ? resources.resolve('scene_3d/')
       : (await Isolate.resolvePackageUri(
-          Uri.parse('package:scene3d/scene.dart'),
+          Uri.parse('package:scene_3d/scene.dart'),
         ))!.resolve('../');
   final backend = installMetal(
     optimizations: MetalOptimization.values,

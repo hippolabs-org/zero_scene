@@ -1,11 +1,12 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene3d/scene.dart';
+import 'package:scene_3d/scene.dart';
 // The benchmark overrides Geometry.draw, so account for the hardware draws
 // exactly as render_pass_compat.dart does for ordinary Scene geometry.
 // ignore: implementation_imports
-import 'package:scene3d/src/render/render_stats.dart' show activeRenderCounters;
+import 'package:scene_3d/src/render/render_stats.dart'
+    show activeRenderCounters;
 import 'package:zero_scene_gpu/gpu_backend.dart' as gpu;
 import 'package:vector_math/vector_math.dart';
 

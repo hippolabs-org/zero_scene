@@ -43,7 +43,7 @@ Future<void> launchMetalExample(List<String> arguments) async {
     File('tool/Info.plist').copySync('$contents/Info.plist');
     // Keep symlinks inside the versioned macOS framework intact.
     runTool('cp', ['-R', '$cache/FlutterMacOS.framework', frameworks]);
-    for (final package in [metal, p.normalize('$metal/../scene3d')]) {
+    for (final package in [metal, p.normalize('$metal/../scene_3d')]) {
       final folder = Directory('$resources/${p.basename(package)}')
         ..createSync();
       runTool('cp', ['-R', '$package/assets', folder.path]);

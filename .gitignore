@@ -10,8 +10,8 @@
 .pub/
 .packages
 pubspec_overrides.yaml
-/packages/scene3d/
-/packages/.scene3d-*/
+/packages/scene_3d/
+/packages/.scene_3d-*/
 **/flutter_scene_generated/*
 !**/flutter_scene_generated/.gitignore
 

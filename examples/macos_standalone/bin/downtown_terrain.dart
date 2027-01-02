@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene3d/scene.dart';
-import 'package:scene3d/src/terrain/terrain_control.dart';
-import 'package:scene3d/src/terrain/terrain_data.dart' show kTerrainPatchQuads;
-import 'package:scene3d/src/terrain/terrain_lod.dart';
+import 'package:scene_3d/scene.dart';
+import 'package:scene_3d/src/terrain/terrain_control.dart';
+import 'package:scene_3d/src/terrain/terrain_data.dart' show kTerrainPatchQuads;
+import 'package:scene_3d/src/terrain/terrain_lod.dart';
 import 'package:scene_metal/scene_metal.dart' show MeshletCamera;
 
 const terrainWidth = 1025, terrainHeight = 769;

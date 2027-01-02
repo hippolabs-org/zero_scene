@@ -14,7 +14,7 @@ enum Mode { direct, objects, meshlets }
 Future<void> main() async {
   final backend = installMetal(
     root: Directory.current,
-    engine: Directory('../../packages/scene3d'),
+    engine: Directory('../../packages/scene_3d'),
     optimizations: MetalOptimization.values,
   );
   await gpu.initializeGpuBackend();
