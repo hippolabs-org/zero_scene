@@ -211,41 +211,12 @@ final class _StorageLayout {
   final blocks = <String, _Block>{};
   (int, int, int)? group;
 
-  // Older impellerc snapshots (including the bundled Scene kernels) omit
-  // both fields. Recover only the declarations emitted by SPIRV-Cross.
-  static final _device = RegExp(
-    r'\bdevice\s+(\w+)\s*&\s*\w+\s*\[\[buffer\((\d+)\)\]\]',
-  );
-  static final _local = RegExp(
-    r'\bgl_WorkGroupSize[^;]*=\s*uint3\((\d+)u?(?:,\s*(\d+)u?,\s*(\d+)u?)?\)',
-  );
-
   _StorageLayout(bundle.BackendShader info) {
-    final reflected = info.storageBuffers;
     final size = info.workgroupSize;
     if (size != null) group = (size.x, size.y, size.z);
-    if (reflected != null) {
-      for (final b in reflected) {
-        blocks[b.name!] = _Block(
-          b.extRes0,
-          b.sizeInBytes,
-          b.runtimeArrayStride,
-        );
-      }
-    }
-    if (reflected == null ||
-        (group == null && info.stage == bundle.ShaderStage.kCompute)) {
-      final source = utf8.decode(info.shader!);
-      if (reflected == null) {
-        for (final m in _device.allMatches(source)) {
-          blocks[m[1]!] = _Block(int.parse(m[2]!), 0, 0);
-        }
-      }
-      final m = _local.firstMatch(source);
-      if (group == null && m != null) {
-        final x = int.parse(m[1]!);
-        group = (x, int.parse(m[2] ?? m[1]!), int.parse(m[3] ?? m[1]!));
-      }
+    for (final b
+        in info.storageBuffers ?? const <bundle.ShaderStorageBuffer>[]) {
+      blocks[b.name!] = _Block(b.extRes0, b.sizeInBytes, b.runtimeArrayStride);
     }
   }
 }

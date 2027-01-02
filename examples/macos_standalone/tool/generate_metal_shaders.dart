@@ -12,7 +12,10 @@ import 'package:scene_3d/src/generated_assets/generated_file_names.dart';
 import 'package:scene_3d/src/generated_assets/generated_tree.dart';
 import 'package:scene_core/src/generated_assets/generated_assets.dart';
 
+import 'src/scenec.dart';
+
 Future<void> main() async {
+  await useScenec();
   final library = (await Isolate.resolvePackageUri(
     Uri.parse('package:scene_metal/scene_metal.dart'),
   ))!;

@@ -599,8 +599,7 @@ across rounds before drawing conclusions about small differences.
 
 Only maintainers changing Scene's GLSL, shader manifests, material definitions
 or bundle format need to regenerate the assets. From this example directory,
-use Dart with a compatible `IMPELLERC` executable set in the environment or
-Dart from a Flutter SDK with its engine tools installed.
+run:
 
 ```sh
 dart run tool/generate_metal_shaders.dart
@@ -609,14 +608,19 @@ dart test
 
 The command runs Scene's existing macOS shader build in a temporary directory.
 Commit the refreshed `packages/scene_metal/assets/macos/` files alongside the
-source changes. The current snapshot was generated with Flutter 3.50.3's
-`impellerc`. Generating new custom GLSL materials also requires a separate
+source changes. Generating new custom GLSL materials also requires a separate
 build step.
 
+To rebuild just the field shaders, run `dart run tool/build_field.dart` and
+commit `assets/field.shaderbundle`.
 
-To rebuild just the field shaders, run `dart run tool/build_field.dart`
-with `IMPELLERC` set or `impellerc` on PATH. Commit both
-`assets/field.shaderbundle` and `../stress_bench/assets/instanced.shaderbundle`.
-The Flutter 3.50.3 bundle compiler tries to lower vertex storage reads to
-legacy OpenGL. The tool compiles the GPU-driven stages for macOS individually
-and packs their reflection. The control uses the standard bundle compiler.
+Both commands compile with
+[scenec](https://github.com/bdero/flutter_scene/tree/master/tools/scenec),
+Scene's own shader compiler, and need no Flutter SDK. The first run downloads
+the release that Scene pins (24 MB), checks its checksum and keeps it in
+`.dart_tool/scenec/`. Set `FLUTTER_SCENE_SCENEC` to a path to use another build.
+
+Flutter only loads the bundle format of its own version, so the Flutter control
+app still needs `impellerc`. Set `IMPELLERC` or have it on PATH, run
+`dart run tool/build_field.dart --control` and commit
+`../stress_bench/assets/instanced.shaderbundle`.
